@@ -1,6 +1,6 @@
 package ch.bbw.obelix.webshop;
 
-import ch.bbw.obelix.webshop.dto.MenhirDto;
+import ch.bbw.obelix.quarry.api.dto.MenhirDto;
 import ch.bbw.obelix.webshop.dto.BasketDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +18,11 @@ class ObelixWebshopApplicationTests {
 	@Autowired
 	private WebTestClient webTestClient;
 
+	/**
+	 * Requires the Quarry service (obelix-quarry-impl) to be running on the configured
+	 * obelix.quarry.base-url (default http://localhost:8081), since the webshop now
+	 * delegates menhir lookups there over HTTP.
+	 */
 	@Test
 	void buyMenhir() {
 		var anyId = webTestClient.get()
